@@ -1,0 +1,52 @@
+{
+  "actions": [
+    {
+      "action_id": "act_01_draw",
+      "action_type": "draw_weapon",
+      "weapon_type": "longsword",
+      "primary_material": "steel",
+      "secondary_material": "leather",
+      "velocity": 6.5,
+      "contact_timestamp": 0.25,
+      "spatial_position": { "x": -0.8, "y": 0.2, "z": 1.8 }
+    },
+    {
+      "action_id": "act_02_sprint_step",
+      "action_type": "sprint",
+      "ground_material": "stone_slab",
+      "actor_mass_kg": 78.0,
+      "velocity": 6.0,
+      "contact_timestamp": 0.65,
+      "spatial_position": { "x": -0.4, "y": -0.9, "z": 2.2 }
+    },
+    {
+      "action_id": "act_03_clash",
+      "action_type": "weapon_clash",
+      "weapon_type": "greatsword",
+      "primary_material": "steel",
+      "secondary_material": "iron",
+      "velocity": 18.0,
+      "contact_timestamp": 1.25,
+      "spatial_position": { "x": 0.3, "y": 0.4, "z": 1.5 }
+    },
+    {
+      "action_id": "act_04_explosion",
+      "action_type": "explosion",
+      "velocity": 20.0,
+      "contact_timestamp": 2.1,
+      "spatial_position": { "x": 2.2, "y": 0.5, "z": 12.0 }
+    }
+  ],
+  "scene_hint": {
+    "environment_type": "castle",
+    "ground_material": "stone_slab",
+    "weather": "windy",
+    "camera_distance_m": 2.2
+  },
+  "preset": "Hollywood Action",
+  "fps": 24.0,
+  "loudness_standard": "Film",
+  "decompose_action_phases": true,
+  "output_master_wav": "./soundforge_output/battle_demo_master.wav",
+  "export_stems": true
+}

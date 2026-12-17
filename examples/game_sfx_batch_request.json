@@ -1,0 +1,11 @@
+{
+  "requests": [
+    "整套游戏UI按钮与面板音效",
+    "木门打开",
+    "重铁门关门",
+    "雪地单步变体",
+    "碎石路单步变体"
+  ],
+  "output_dir": "./soundforge_output/game_sfx_pack",
+  "ui_style": "minimal_glass_wood"
+}

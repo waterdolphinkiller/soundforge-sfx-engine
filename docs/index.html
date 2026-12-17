@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundForge — Hybrid Game &amp; Cinematic SFX Engine, 3D Spatial Audio &amp; AI Tool Suite</title>
+  <meta name="description" content="SoundForge is an open-source, local-first Python SFX engine combining physical acoustics synthesis, real CC0 microphone foley, 3D binaural spatialization, real IR convolution, ITU-R BS.1770-4 mastering, and 21 AI-callable tools for game developers and coding agents." />
+  <meta name="keywords" content="SoundForge, game SFX generator, procedural sound effects Python, AI agent audio tools, 3D binaural spatialization, real IR convolution, LUFS mastering, Round-Robin footsteps, UI sound kit, Claude Code audio skill" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="SoundForge Contributors" />
+  <meta name="theme-color" content="#F6F3EC" />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/soundforge-sfx-engine/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SoundForge — Hybrid Game &amp; Cinematic SFX Engine for Developers &amp; AI Agents" />
+  <meta property="og:description" content="Local-first Python acoustics engine: 21 AI-callable tools, real CC0 foley &amp; 7-piece UI kits, 3D HRTF spatialization, real IR reverb, and ITU-R BS.1770-4 mastering." />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/soundforge-sfx-engine/" />
+  <meta property="og:site_name" content="SoundForge" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <meta name="twitter:title" content="SoundForge — Hybrid Game &amp; Cinematic SFX Engine" />
+  <meta name="twitter:description" content="Physical acoustics synthesis, real CC0 foley, 3D spatial audio, and 21 JSON-schema tools for Claude Code, Cursor, and indie game studios." />
+
+  <!-- 2026 Unified SEO / GEO / AEO JSON-LD Graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://waterdolphinkiller.github.io/soundforge-sfx-engine/#webpage",
+        "url": "https://waterdolphinkiller.github.io/soundforge-sfx-engine/",
+        "name": "SoundForge — Hybrid Game & Cinematic SFX Engine",
+        "description": "Local-first Python SFX generation, 3D spatialization, multi-track mixing, and ITU-R BS.1770-4 mastering engine with 21 AI-callable tools.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-18",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["#tldr-brief", "h1"]
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://waterdolphinkiller.github.io/soundforge-sfx-engine/#software",
+        "name": "SoundForge SFX Engine",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Game Audio & Sound Design Engine",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "4.5.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "Python",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "3-tier hybrid source routing: real WAV layering, AI stems, vault auto-matching, and physical acoustics fallback",
+          "21 structured JSON-schema tools for Claude Code, Cursor, Codex, and Gemini agents",
+          "Game-ready 7-piece UI kits, doors, Round-Robin footsteps with <5ms zero-crossing trim and sound_bank_manifest.json",
+          "3D binaural ITD, head-shadowing HRTF, Doppler shift, BTM edge diffraction, and real IR convolution reverb",
+          "11-track frame-accurate sync (24-120fps) and ITU-R BS.1770-4 LUFS / True Peak mastering",
+          "14-point SoundQA audit and automatic clipping/boundary-pop repair"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://waterdolphinkiller.github.io/soundforge-sfx-engine/#howto",
+        "name": "How to Generate Game-Ready & Cinematic SFX Locally with SoundForge",
+        "description": "Install SoundForge, inspect available parameters, run a scene or game SFX batch, and export mastered 48kHz 24-bit WAV files.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Install SoundForge Locally",
+            "text": "With Python 3.10+ and Git, run python -m pip install \"git+https://github.com/waterdolphinkiller/soundforge-sfx-engine.git\". Clone the repository to access the sample requests."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Discover Valid Schemas & Parameters",
+            "text": "Run soundforge call soundforge_list_options to inspect all 32 actions, 11 weapons, 16 materials, 10 environments, and 12 presets."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Render Game Packs or Multi-Track Scenes",
+            "text": "Invoke soundforge_auto_game_sfx for UI kits, doors, and Round-Robin footsteps, or soundforge_score_complete_scene for frame-synced 11-track scenes."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Audit Loudness & Ship Assets",
+            "text": "Verify SoundQA passes with zero clipping and ITU-R BS.1770-4 target LUFS, then import the 48kHz WAV files and sound_bank_manifest.json into Unity, Unreal, or Godot."
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://waterdolphinkiller.github.io/soundforge-sfx-engine/#article",
+        "headline": "Why Hybrid Local Acoustics Beats Fragmented SFX Libraries and Cloud Audio Generators",
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-18",
+        "author": {
+          "@type": "Organization",
+          "name": "SoundForge Contributors"
+        },
+        "description": "An architectural breakdown of combining physical DSP models, real CC0 microphone recordings, 3D spatialization, and deterministic AI tool schemas in one local Python engine."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://waterdolphinkiller.github.io/soundforge-sfx-engine/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does SoundForge work completely offline without paid API keys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The physical acoustics core, 3D spatializer, 11-track mixer, local WAV layering, real IR convolution, and ITU-R BS.1770-4 mastering run 100% offline with Python, NumPy, and SciPy. Internet access is only optional when fetching CC0 recordings via OpenRealFoleyFetcher or calling external ElevenLabs/HTTP stems."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does SoundForge prevent robotic or repetitive game sound effects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SoundForge prioritizes real microphone recordings and multi-layer WAV recipes, applies symplectic pitch and formant micro-variations across repeated events, slices continuous recordings into Round-Robin one-shot packs, and trims lead silence to under 5 milliseconds at zero crossings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can AI coding agents like Claude Code or Cursor call SoundForge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SoundForge exposes 21 structured JSON-schema tools via OPUS_TOOLS_SCHEMA and a clean CLI (soundforge call <tool> --input-file req.json) that prints machine-readable JSON to stdout and returns self-healing ToolInputError guidance when an argument is invalid."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SoundForge safe for commercial games and video monetization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SoundForge code is MIT-licensed. Check the license and attribution requirements for each imported or downloaded recording, including files from OpenRealFoleyFetcher."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-elevated: #EFEBE1;
+      --paper-card: #FAF8F3;
+      --ink: #161513;
+      --ink-muted: #57534E;
+      --ink-subtle: #78716C;
+      --rule: rgba(22, 21, 19, 0.11);
+      --rule-strong: rgba(22, 21, 19, 0.22);
+      --console: #131210;
+      --console-surface: #1B1A17;
+      --console-border: rgba(246, 243, 236, 0.12);
+      --console-ink: #F4F0E8;
+      --console-muted: #A8A29E;
+      --vermilion: #B83B24;
+      --vermilion-hover: #9E2F1B;
+      --brass: #A67C3D;
+      --brass-soft: rgba(166, 124, 61, 0.14);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* Subtle archival paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.26;
+      background-image: radial-gradient(rgba(22, 21, 19, 0.05) 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+
+    .font-serif-display {
+      font-family: Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono-tech {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .container-main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 236, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.25px solid var(--ink);
+      display: grid;
+      place-items: center;
+      background: var(--paper-card);
+      transition: transform 0.45s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .brand-mark:hover .brand-emblem {
+      transform: rotate(90deg);
+      border-color: var(--vermilion);
+    }
+
+    .brand-name {
+      font-family: Georgia, serif;
+      font-size: 1.42rem;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-version {
+      font-family: ui-monospace, monospace;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    nav.primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav.primary-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.25s var(--ease);
+      position: relative;
+    }
+
+    nav.primary-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: var(--vermilion);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease);
+    }
+
+    nav.primary-nav a:hover {
+      color: var(--ink);
+    }
+
+    nav.primary-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.28s var(--ease), background-color 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--vermilion);
+      box-shadow: 0 10px 24px -10px rgba(184, 59, 36, 0.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: rgba(22, 21, 19, 0.04);
+    }
+
+    .btn-vermilion {
+      background: var(--vermilion);
+      color: #FFFDF9;
+    }
+
+    .btn-vermilion:hover {
+      background: var(--vermilion-hover);
+      box-shadow: 0 10px 24px -10px rgba(184, 59, 36, 0.55);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Editorial Eyebrow & Section Rhythm */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--vermilion);
+    }
+
+    section.band {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.04;
+      margin: 12px 0 0;
+      font-weight: 400;
+    }
+
+    .section-sub {
+      max-width: 520px;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 36px 0 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-editorial {
+      max-width: 1020px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: Georgia, serif;
+      font-size: clamp(2.45rem, 4.65vw, 4.1rem);
+      line-height: 1.03;
+      font-weight: 400;
+      margin: 12px 0 16px;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--vermilion);
+    }
+
+    #tldr-brief {
+      max-width: 740px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      color: var(--ink-subtle);
+    }
+
+    .hero-meta-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Full-Frame Acoustic Console Showcase */
+    .acoustic-stage {
+      background: var(--console);
+      color: var(--console-ink);
+      border-radius: 20px;
+      border: 1px solid rgba(22, 21, 19, 0.25);
+      box-shadow: 0 32px 70px -28px rgba(22, 21, 19, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      overflow: hidden;
+    }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--console-border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .stage-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--console-muted);
+    }
+
+    .pulse-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      box-shadow: 0 0 12px rgba(184, 59, 36, 0.8);
+    }
+
+    .telemetry-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+    }
+
+    .telemetry-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(246, 243, 236, 0.06);
+      border: 1px solid var(--console-border);
+      color: var(--console-ink);
+    }
+
+    .telemetry-pill strong {
+      color: #E2B874;
+      font-weight: 500;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      min-height: 360px;
+    }
+
+    .stage-left {
+      padding: 22px;
+      border-right: 1px solid var(--console-border);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .preset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: rgba(246, 243, 236, 0.04);
+      border: 1px solid var(--console-border);
+      color: var(--console-muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .preset-btn:hover {
+      color: var(--console-ink);
+      border-color: rgba(246, 243, 236, 0.3);
+    }
+
+    .preset-btn.active {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFDF9;
+    }
+
+    .waveform-box {
+      position: relative;
+      height: 188px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 0%, rgba(166, 124, 61, 0.09), transparent 70%), #0D0C0B;
+      border: 1px solid var(--console-border);
+      overflow: hidden;
+    }
+
+    .waveform-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .waveform-overlay-note {
+      position: absolute;
+      left: 14px;
+      top: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: rgba(244, 240, 232, 0.65);
+      pointer-events: none;
+    }
+
+    .stage-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .audition-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #F6F3EC;
+      color: #161513;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .audition-btn:hover {
+      background: #E2B874;
+      color: #131210;
+    }
+
+    .env-select-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      color: var(--console-muted);
+    }
+
+    .env-select {
+      background: var(--console-surface);
+      color: var(--console-ink);
+      border: 1px solid var(--console-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    /* Right Panel: 3D Spatial Radar + Pipeline Spec */
+    .stage-right {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(0, 0, 0, 0.15));
+    }
+
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .radar-title {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--console-muted);
+    }
+
+    .radar-coords {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: #E2B874;
+    }
+
+    .radar-stage {
+      position: relative;
+      height: 188px;
+      border-radius: 12px;
+      background: #0D0C0B;
+      border: 1px solid var(--console-border);
+      cursor: crosshair;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .radar-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .preset-summary {
+      font-size: 0.82rem;
+      line-height: 1.58;
+      color: var(--console-muted);
+      margin: 0;
+    }
+
+    .preset-summary strong {
+      color: var(--console-ink);
+      font-weight: 500;
+    }
+
+    /* 3-Tier Hybrid Architecture */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .tier-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 24px 20px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), border-color 0.3s var(--ease), box-shadow 0.35s var(--ease), background-color 0.3s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--rule-strong);
+      box-shadow: 0 18px 34px -24px rgba(22, 21, 19, 0.3);
+    }
+
+    .tier-card.active {
+      border-color: var(--vermilion);
+      background: #FFFDF8;
+      box-shadow: 0 18px 36px -22px rgba(184, 59, 36, 0.25);
+    }
+
+    .tier-index {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--vermilion);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .tier-card h3 {
+      font-family: Georgia, serif;
+      font-size: 1.48rem;
+      font-weight: 400;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .tier-card p {
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .tier-detail-bar {
+      margin-top: 20px;
+      background: var(--console);
+      color: var(--console-ink);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .tier-detail-text {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--console-muted);
+      margin: 0;
+    }
+
+    .tier-detail-text strong {
+      color: #F4F0E8;
+    }
+
+    .tier-detail-badge {
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      color: #E2B874;
+      border: 1px solid rgba(226, 184, 116, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      white-space: nowrap;
+    }
+
+    /* Comparison Table (Editorial 4-Column) */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      background: var(--paper-card);
+    }
+
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    table.editorial-table th {
+      font-family: ui-monospace, monospace;
+      font-size: 0.73rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--paper-elevated);
+    }
+
+    table.editorial-table th.col-sf {
+      color: var(--vermilion);
+    }
+
+    table.editorial-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    table.editorial-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.editorial-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    table.editorial-table td.col-sf {
+      color: var(--ink);
+      font-weight: 500;
+      background: rgba(184, 59, 36, 0.035);
+    }
+
+    /* 21-Tool Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-pill {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.24s var(--ease);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .tools-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .tools-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .tool-item {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 15px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s var(--ease);
+    }
+
+    .tool-item:hover {
+      border-color: var(--rule-strong);
+      transform: translateY(-2px);
+    }
+
+    .tool-item.active {
+      border-color: var(--vermilion);
+      background: #FFFDF8;
+      box-shadow: 0 12px 24px -18px rgba(184, 59, 36, 0.45);
+    }
+
+    .tool-item-cat {
+      font-family: ui-monospace, monospace;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tool-item-name {
+      font-family: ui-monospace, monospace;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .tool-item-desc {
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .tool-inspector {
+      position: sticky;
+      top: 88px;
+      background: var(--console);
+      color: var(--console-ink);
+      border-radius: 16px;
+      border: 1px solid rgba(22, 21, 19, 0.25);
+      overflow: hidden;
+    }
+
+    .inspector-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--console-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .inspector-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .code-panel {
+      background: #0B0A09;
+      border: 1px solid var(--console-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      line-height: 1.6;
+      color: #EAE4D9;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 290px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(244, 240, 232, 0.24) #0B0A09;
+    }
+
+    .code-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .code-panel::-webkit-scrollbar-track {
+      background: #0B0A09;
+    }
+
+    .code-panel::-webkit-scrollbar-thumb {
+      background: rgba(244, 240, 232, 0.24);
+      border-radius: 999px;
+    }
+
+    .copy-mini-btn {
+      background: rgba(246, 243, 236, 0.08);
+      color: var(--console-ink);
+      border: 1px solid var(--console-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    /* Agent Skills Workbench */
+    .skills-shell {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .skill-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-tab {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.26s var(--ease);
+    }
+
+    .skill-tab:hover {
+      border-color: var(--rule-strong);
+    }
+
+    .skill-tab.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .skill-tab-id {
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+      color: var(--vermilion);
+    }
+
+    .skill-tab.active .skill-tab-id {
+      color: #E2B874;
+    }
+
+    .skill-tab-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: block;
+    }
+
+    .skill-preview-card {
+      background: var(--console);
+      color: var(--console-ink);
+      border-radius: 16px;
+      border: 1px solid rgba(22, 21, 19, 0.25);
+      overflow: hidden;
+    }
+
+    /* HowTo Steps + Narrative Story */
+    .howto-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .step-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 22px 20px;
+    }
+
+    .step-num {
+      font-family: Georgia, serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--vermilion);
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+    }
+
+    .step-cmd {
+      display: block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .editorial-essay {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .editorial-essay h3 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-weight: 400;
+      margin: 8px 0 0;
+    }
+
+    .editorial-essay p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    .editorial-essay p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 880px;
+    }
+
+    .faq-item {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      font-family: ui-monospace, monospace;
+      font-size: 1.1rem;
+      color: var(--vermilion);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s var(--ease);
+    }
+
+    .faq-answer-inner {
+      padding: 0 22px 20px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 44px 0 56px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--vermilion);
+    }
+
+    /* Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 14px 32px rgba(22, 21, 19, 0.35);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .stage-grid,
+      .tools-layout,
+      .skills-shell,
+      .editorial-essay,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+      .stage-left {
+        border-right: none;
+        border-bottom: 1px solid var(--console-border);
+      }
+      .tier-grid,
+      .howto-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tool-inspector {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav.primary-nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--rule);
+        padding: 16px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      nav.primary-nav.open {
+        display: flex;
+      }
+      #copyInstallBtn {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .tier-grid,
+      .howto-grid,
+      .tools-list {
+        grid-template-columns: 1fr;
+      }
+      .tier-detail-bar {
+        grid-template-columns: 1fr;
+      }
+      .editorial-essay {
+        padding: 24px;
+      }
+    }
+  </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-main nav-inner">
+      <a href="#top" class="brand-mark" aria-label="SoundForge Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="2.2" fill="#B83B24" />
+            <circle cx="7" cy="7" r="5.5" stroke="#161513" stroke-width="1.1" stroke-dasharray="2 2" />
+          </svg>
+        </span>
+        <span class="brand-name">SoundForge</span>
+        <span class="brand-version">v4.5</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#tools">21 AI Tools</a>
+        <a href="#skills">Agent Skills</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline" id="copyInstallBtn">Copy pip install</button>
+        <a href="https://github.com/waterdolphinkiller/soundforge-sfx-engine" class="btn btn-primary">GitHub</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO + LIVE ACOUSTIC INSTRUMENT STAGE -->
+    <section class="hero-section">
+      <div class="container-main">
+        <div class="hero-editorial reveal visible">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Local-First Acoustic Engine · MIT Open Source</span>
+          <h1 class="hero-title">SoundForge SFX Engine<br /><em>Game and cinematic sound in Python</em></h1>
+          <p id="tldr-brief">
+            SoundForge is a local-first Python SFX engine that unifies mathematical physical acoustics, real CC0 microphone foley, 3D binaural HRTF spatialization, real IR convolution, and ITU-R BS.1770-4 mastering behind 21 JSON-schema tools—built for indie game studios and AI coding agents like Claude Code, Cursor, and Gemini.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-vermilion" id="heroQuickAuditionBtn">Audition Live Console</button>
+            <a href="#skills" class="btn btn-primary">Install 4 Agent Skills</a>
+            <a href="#quickstart" class="btn btn-outline">Quickstart</a>
+          </div>
+          <div class="hero-meta-strip">
+            <span>100% Local · Zero Cloud Lock-In</span>
+            <span>48kHz / 24-bit Stereo WAV</span>
+            <span>&lt;5ms Zero-Crossing Game Trim</span>
+            <span>14-Point SoundQA Auto-Repair</span>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE ACOUSTIC CONSOLE -->
+        <div class="acoustic-stage reveal visible" aria-label="Interactive SoundForge Live Acoustic Preview Console">
+          <div class="stage-topbar">
+            <div class="stage-label">
+              <span class="pulse-led" aria-hidden="true"></span>
+              <span>Interactive Acoustic Stage · Web Audio Synthesis Preview</span>
+            </div>
+            <div class="telemetry-pills">
+              <span class="telemetry-pill" title="Preset target">Target LUFS <strong id="telLufs">-18.0</strong></span>
+              <span class="telemetry-pill" title="Preset target">Target Peak <strong id="telPeak">-1.2 dBTP</strong></span>
+              <span class="telemetry-pill">ITD <strong id="telItd">0.00 ms</strong></span>
+              <span class="telemetry-pill">Air Cutoff <strong id="telAir">16.2 kHz</strong></span>
+            </div>
+          </div>
+
+          <noscript><p class="preset-summary">Enable JavaScript to listen to the browser previews and use the spatial controls.</p></noscript>
+          <div class="stage-grid">
+            <div class="stage-left">
+              <div class="preset-tabs" role="tablist" aria-label="SoundForge Engine Presets">
+                <button type="button" class="preset-btn active" data-preset="clash" role="tab" aria-selected="true">Steel Blade Clash</button>
+                <button type="button" class="preset-btn" data-preset="dragon" role="tab" aria-selected="false">Dragon Breath Recipe</button>
+                <button type="button" class="preset-btn" data-preset="ui" role="tab" aria-selected="false">UI Tactile Confirm</button>
+                <button type="button" class="preset-btn" data-preset="footstep" role="tab" aria-selected="false">Snow / Gravel Step</button>
+                <button type="button" class="preset-btn" data-preset="explosion" role="tab" aria-selected="false">Friedlander Blast</button>
+              </div>
+
+              <div class="waveform-box">
+                <span class="waveform-overlay-note" id="waveLabel">MODAL DISPERSION · TWIN-MODE BEATING · 6-LAYER IMPACT</span>
+                <canvas id="waveCanvas" aria-label="Real-time acoustic waveform and 7-band spectrum visualizer"></canvas>
+              </div>
+
+              <div class="stage-controls-row">
+                <button type="button" class="audition-btn" id="triggerSoundBtn">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2.2L11.5 7L3 11.8V2.2Z" />
+                  </svg>
+                  <span id="triggerBtnLabel">Trigger Steel Blade Clash</span>
+                </button>
+
+                <label class="env-select-group">
+                  <span>Acoustic Space:</span>
+                  <select class="env-select" id="envSelect" aria-label="Select Acoustic Environment">
+                    <option value="castle">Castle Hall (RT60 2.4s)</option>
+                    <option value="underground_cave">Underground Cave (RT60 3.1s)</option>
+                    <option value="small_room">Small Studio Room (RT60 0.32s)</option>
+                    <option value="open_battlefield">Open Battlefield (RT60 0.6s)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="stage-right">
+              <div>
+                <div class="radar-header">
+                  <span class="radar-title">3D Spatial Radar (Drag Source)</span>
+                  <span class="radar-coords" id="radarCoords">x: 0.3m · z: 2.2m</span>
+                </div>
+                <div class="radar-stage" id="radarStage" aria-label="Interactive 3D spatial azimuth and distance pad">
+                  <canvas id="radarCanvas"></canvas>
+                </div>
+              </div>
+              <p class="preset-summary" id="presetSummary">
+                <strong>WeaponSoundEngine:</strong> Models Euler-Bernoulli dispersion chirp, Hertzian nonlinear contact stiffness, and dual-mode metallic beating—spatialized with fractional-delay ITD and high-shelf head shadowing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-TIER HYBRID ARCHITECTURE -->
+    <section class="band" id="architecture">
+      <div class="container-main reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>3-Tier Hybrid Routing</span>
+            <h2 class="section-title">Real Recordings First.<br />Physical Acoustics Always Ready.</h2>
+          </div>
+          <p class="section-sub">
+            Every sound event resolves through a deterministic priority chain—giving you studio-grade realism when WAV vaults exist, and zero-dependency offline synthesis when they don't.
+          </p>
+        </div>
+
+        <div class="tier-grid" role="tablist" aria-label="Hybrid Source Routing Tiers">
+          <button type="button" class="tier-card active" data-tier="tier1a">
+            <span class="tier-index">TIER 1A · PRIORITY</span>
+            <h3>Multi-Layer WAV Recipes</h3>
+            <p>Millisecond-offset real WAV layering with resample down-pitching, phase-vocoder stretch, reverse suction, bell sweeps, and analog saturation.</p>
+          </button>
+          <button type="button" class="tier-card" data-tier="tier1b">
+            <span class="tier-index">TIER 1B · EXTENSIBLE</span>
+            <h3>External AI Stems</h3>
+            <p>Ingest dry stems from ElevenLabs, custom HTTP webhooks, or local WAVs with SHA-256 prompt caching and graceful offline fallback.</p>
+          </button>
+          <button type="button" class="tier-card" data-tier="tier2">
+            <span class="tier-index">TIER 2 · AUTOMATED</span>
+            <h3>Local Vault Auto-Match</h3>
+            <p>Automatically pairs action names and recipe slots to your local WAV directory or fetched CC0 recordings with anti-repetition pitch jitter.</p>
+          </button>
+          <button type="button" class="tier-card" data-tier="tier3">
+            <span class="tier-index">TIER 3 · OFFLINE CORE</span>
+            <h3>Mathematical Acoustics</h3>
+            <p>Zero-dependency fallback synthesizing weapons, 3-stage footsteps, body impacts, Friedlander explosions, and FM plasma completely offline.</p>
+          </button>
+        </div>
+
+        <div class="tier-detail-bar" id="tierDetailBar">
+          <p class="tier-detail-text" id="tierDetailText">
+            <strong>Active Stage — Tier 1A:</strong> Combine multiple real WAV takes via <code>soundforge_load_and_layer_samples</code>. Reverse a torch ignition for pre-impact suction, drop a second layer by -9 semitones for sub weight, and sweep a bell-curve low-pass filter before 3D IR convolution.
+          </p>
+          <span class="tier-detail-badge" id="tierDetailBadge">48kHz · 24-bit · Zero-Alias</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="band" id="comparison">
+      <div class="container-main reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Why SoundForge</span>
+            <h2 class="section-title">Built for Production Pipelines,<br />Not One-Off Demos.</h2>
+          </div>
+          <p class="section-sub">
+            Compare SoundForge against commercial SFX subscriptions, cloud AI audio generators, and manual DAW sound design.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="col-sf">SoundForge (Local Hybrid)</th>
+                <th>Paid SFX Libraries</th>
+                <th>Cloud AI Audio SaaS</th>
+                <th>Manual DAW Workflow</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Runtime &amp; Cost</td>
+                <td class="col-sf">100% local Python, MIT license, $0 per clip</td>
+                <td>Monthly subscription or per-pack licensing</td>
+                <td>Per-generation credits + cloud queue latency</td>
+                <td>DAW + plugin licenses + manual labor</td>
+              </tr>
+              <tr>
+                <td>Game Engine Readiness</td>
+                <td class="col-sf">&lt;5ms zero-crossing trim, Round-Robin packs, <code>sound_bank_manifest.json</code></td>
+                <td>Long raw files needing manual slicing</td>
+                <td>Unsliced mono/stereo clips with variable silence</td>
+                <td>Manual trimming, naming, and batch export</td>
+              </tr>
+              <tr>
+                <td>3D Space &amp; Frame Sync</td>
+                <td class="col-sf">3D coordinates, ITD/HRTF, Doppler, BTM diffraction, real IR, 24–120fps sync</td>
+                <td>Dry or baked stereo only</td>
+                <td>No frame timeline or 3D trajectory</td>
+                <td>Manual spatial automation per track</td>
+              </tr>
+              <tr>
+                <td>AI Agent Integration</td>
+                <td class="col-sf">21 JSON-schema tools + CLI JSON + self-healing <code>ToolInputError</code></td>
+                <td>None</td>
+                <td>Web UI or basic REST endpoint</td>
+                <td>None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 21-TOOL CATALOG -->
+    <section class="band" id="tools">
+      <div class="container-main reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>OPUS_TOOLS_SCHEMA · 21 Functions</span>
+            <h2 class="section-title">Every Acoustic Tool,<br />Inspectable &amp; Callable.</h2>
+          </div>
+          <p class="section-sub">
+            Filter all 21 structured tools by workflow. Select any function to inspect its exact CLI command and JSON payload—ready for scripts or AI agents.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="toolFilterBar" role="tablist" aria-label="Filter 21 SoundForge Tools">
+          <button type="button" class="filter-pill active" data-cat="all">All 21 Tools</button>
+          <button type="button" class="filter-pill" data-cat="game">Game Ready (5)</button>
+          <button type="button" class="filter-pill" data-cat="synth">Physical Synth (4)</button>
+          <button type="button" class="filter-pill" data-cat="hybrid">Hybrid Vault &amp; AI (5)</button>
+          <button type="button" class="filter-pill" data-cat="mix">Scene, Mix &amp; QA (7)</button>
+        </div>
+
+        <div class="tools-layout">
+          <div class="tools-list" id="toolsList"></div>
+
+          <aside class="tool-inspector" aria-label="Selected Tool CLI and JSON Inspector">
+            <div class="inspector-head">
+              <span class="font-mono-tech" style="font-size:0.78rem;color:#E2B874;" id="inspToolName">soundforge_score_complete_scene</span>
+              <button type="button" class="copy-mini-btn" id="copyToolCmdBtn">Copy CLI</button>
+            </div>
+            <div class="inspector-body">
+              <p style="margin:0;font-size:0.86rem;line-height:1.6;color:var(--console-muted);" id="inspToolDesc"></p>
+              <div style="font-family:ui-monospace,monospace;font-size:0.72rem;color:var(--console-muted);">
+                Required: <span style="color:#F4F0E8;" id="inspToolReq"></span>
+              </div>
+              <pre class="code-panel" id="inspToolCode"></pre>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 SPECIALIZED AGENT SKILLS WORKBENCH -->
+    <section class="band" id="skills">
+      <div class="container-main reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Ready for Claude Code · Cursor · Gemini</span>
+            <h2 class="section-title">Four Specialized Agent Skills,<br />Zero Parameter Hallucination.</h2>
+          </div>
+          <p class="section-sub">
+            Drop these standalone <code>SKILL.md</code> playbooks into <code>.claude/skills/</code> or copy any skill directly into your agent workspace.
+          </p>
+        </div>
+
+        <div class="skills-shell">
+          <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="SoundForge Agent Skills">
+            <button type="button" class="skill-tab active" data-skill="game">
+              <span class="skill-tab-id">01 · soundforge-game-sfx-builder</span>
+              <span class="skill-tab-title">UI 7-Piece Kits, Doors &amp; Round-Robin Footsteps</span>
+            </button>
+            <button type="button" class="skill-tab" data-skill="scene">
+              <span class="skill-tab-id">02 · soundforge-cinematic-scene-scorer</span>
+              <span class="skill-tab-title">Multi-Track Battle &amp; Action Scene Scoring</span>
+            </button>
+            <button type="button" class="skill-tab" data-skill="vault">
+              <span class="skill-tab-id">03 · soundforge-hybrid-vault-director</span>
+              <span class="skill-tab-title">Real WAV Layering, Custom IR &amp; Boss Recipes</span>
+            </button>
+            <button type="button" class="skill-tab" data-skill="qa">
+              <span class="skill-tab-id">04 · soundforge-audio-qa-engineer</span>
+              <span class="skill-tab-title">Reference Inversion &amp; 14-Point SoundQA</span>
+            </button>
+          </div>
+
+          <div class="skill-preview-card">
+            <div class="inspector-head">
+              <span class="font-mono-tech" style="font-size:0.78rem;color:#E2B874;" id="skillFilePath">skills/soundforge-game-sfx-builder/SKILL.md</span>
+              <button type="button" class="copy-mini-btn" id="copySkillBtn">Copy SKILL.md</button>
+            </div>
+            <div class="inspector-body">
+              <pre class="code-panel" id="skillCodePanel" style="max-height:360px;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-STEP HOWTO + EDITORIAL ARCHITECTURE ESSAY -->
+    <section class="band" id="quickstart">
+      <div class="container-main reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>HowTo · 4-Step Pipeline</span>
+            <h2 class="section-title">Install SoundForge and Render a Scene</h2>
+          </div>
+          <p class="section-sub">
+            Every step maps 1-to-1 with standard CLI commands and runs cleanly on Windows, macOS, and Linux.
+          </p>
+        </div>
+
+        <p><a href="https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/README.md#quick-start" class="btn btn-outline">Full setup (EN)</a> <a href="https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/README_CN.md" class="btn btn-outline" lang="zh">中文文档</a></p>
+        <div class="howto-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Install Locally</h3>
+            <p>Install from GitHub with Python 3.10+ and Git. The scene example below also requires a checkout of the repository.</p>
+            <code class="step-cmd" id="installCommand">python -m pip install &quot;git+https://github.com/waterdolphinkiller/soundforge-sfx-engine.git&quot;</code>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Inspect Valid Enums</h3>
+            <p>Query all 32 actions, 11 weapons, 16 materials, 10 environments, and 12 presets.</p>
+            <code class="step-cmd">soundforge call soundforge_list_options</code>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Render Packs or Scenes</h3>
+            <p>Generate game UI/footstep banks or full frame-synced 11-track battle mixes.</p>
+            <code class="step-cmd">soundforge call soundforge_score_complete_scene --input-file examples/battle_scene_request.json</code>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Audit &amp; Ship</h3>
+            <p>Confirm SoundQA passes with 0 clipping and ITU-R BS.1770-4 LUFS, then import into your engine.</p>
+            <code class="step-cmd">soundforge self-test --output-dir ./out</code>
+          </div>
+        </div>
+
+        <article class="editorial-essay">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Architecture Note</span>
+            <h3>Why Hybrid Local Acoustics Beats Fragmented Audio Pipelines.</h3>
+          </div>
+          <div>
+            <p>
+              Game teams and solo creators usually bounce between four disconnected tools: paid stock libraries for raw foley, cloud AI generators for one-off creature roars, a DAW to slice lead silence and layer sub bass, and a separate loudness meter to hit YouTube or game-audio targets. Every handoff breaks determinism and makes automated iteration impossible.
+            </p>
+            <p>
+              SoundForge collapses that entire chain into one deterministic local Python engine. Real CC0 recordings and user WAV vaults handle organic texture; computational acoustics handles exact physics when assets are missing; 3D binaural ITD and real IR convolution place every cue in believable space; and 21 JSON-schema tools let AI agents compose, audit, and export mastered 48kHz WAV stems without guessing a single coordinate.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq">
+      <div class="container-main reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Questions &amp; Answers</span>
+            <h2 class="section-title">Technical Details,<br />Answered Plainly.</h2>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item" data-open="true">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Does SoundForge work completely offline without paid API keys?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" style="max-height:240px;">
+              <div class="faq-answer-inner">
+                Yes. The physical acoustics core, 3D spatializer, 11-track mixer, local WAV layering, real IR convolution, and ITU-R BS.1770-4 mastering run 100% offline with Python, NumPy, and SciPy. Internet access is only optional when fetching CC0 recordings via <code>OpenRealFoleyFetcher</code> or calling external ElevenLabs/HTTP stems.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How does SoundForge prevent robotic or repetitive game sound effects?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                SoundForge prioritizes real microphone recordings and multi-layer WAV recipes, applies symplectic pitch and formant micro-variations across repeated events, slices continuous recordings into Round-Robin one-shot packs, and trims lead silence to under 5 milliseconds at zero crossings.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How can AI coding agents like Claude Code or Cursor call SoundForge?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                SoundForge exposes 21 structured JSON-schema tools via <code>OPUS_TOOLS_SCHEMA</code> and a clean CLI (<code>soundforge call &lt;tool&gt; --input-file req.json</code>) that prints machine-readable JSON to stdout and returns self-healing <code>ToolInputError</code> guidance whenever an argument is invalid.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Is SoundForge safe for commercial games and video monetization?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                SoundForge code is MIT-licensed. Check the license and attribution requirements for each imported or downloaded recording, including files from <code>OpenRealFoleyFetcher</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-main footer-inner">
+      <div>
+        <strong style="color:var(--ink);">SoundForge SFX Engine</strong> · v4.5.0 · MIT License · Local-First Python Acoustics
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/waterdolphinkiller/soundforge-sfx-engine">Source</a>
+        <a href="https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/LICENSE">MIT License</a>
+        <a href="https://github.com/waterdolphinkiller/soundforge-sfx-engine/issues">Issues</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#tools">21 Tools</a>
+        <a href="#skills">Agent Skills</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------- Clipboard helper with execCommand fallback ----------
+      const toastEl = document.getElementById("toastBanner");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2100);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(label || "Copied to clipboard"); },
+            function () { fallbackCopy(text, label); }
+          );
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(label || "Copied to clipboard");
+        } catch (err) {
+          showToast("Copy unavailable in this browser");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ---------- Mobile Navigation ----------
+      const menuToggle = document.getElementById("menuToggle");
+      const primaryNav = document.getElementById("primaryNav");
+      menuToggle.addEventListener("click", function () {
+        const isOpen = primaryNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      primaryNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          primaryNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.getElementById("copyInstallBtn").addEventListener("click", function () {
+        copyText(document.getElementById("installCommand").textContent, "Install command copied");
+      });
+
+      // ---------- Live Web Audio Acoustic Preview & 3D Spatial Radar ----------
+      let audioCtx = null;
+      let analyser = null;
+      let currentPreset = "clash";
+      let spatialPos = { x: 0.3, z: 2.2 }; // x in [-3, 3], z in [0.6, 8]
+      let currentEnv = "castle";
+      let isDraggingRadar = false;
+      let energyBurst = 0;
+
+      const PRESETS = {
+        clash: {
+          title: "Steel Blade Clash",
+          label: "MODAL DISPERSION · TWIN-MODE BEATING · 6-LAYER IMPACT",
+          lufs: "-18.0",
+          peak: "-1.2 dBTP",
+          summary: "<strong>WeaponSoundEngine:</strong> Models Euler-Bernoulli dispersion chirp, Hertzian nonlinear contact stiffness, and dual-mode metallic beating—spatialized with fractional-delay ITD and high-shelf head shadowing."
+        },
+        dragon: {
+          title: "Dragon Breath Recipe",
+          label: "REVERSE INHALE · 75MS HARD VACUUM · BELL-CURVE FLAME TORRENT",
+          lufs: "-14.0",
+          peak: "-1.0 dBTP",
+          summary: "<strong>CinematicRecipeEngine:</strong> Combines reverse torch suction, a 75ms master hard-vacuum silence drop, sub-weighted ignition blast, bell-sweep roar, and automatic -16dB cave falling pebbles."
+        },
+        ui: {
+          title: "UI Tactile Confirm",
+          label: "<5MS ZERO-CROSSING TRIM · GLASS & WOOD FAMILY · STUDIO EQ",
+          lufs: "-18.2",
+          peak: "-1.8 dBTP",
+          summary: "<strong>GameInteractionRenderer:</strong> Crafts cohesive 7-piece UI kits (hover, click, confirm, cancel, panel open/close, error) with <5ms lead trim for crisp, zero-latency button feel."
+        },
+        footstep: {
+          title: "Snow / Gravel Step",
+          label: "3-STAGE BIOMECHANICAL GAIT · WEIBULL GRANULAR CRUNCH",
+          lufs: "-20.4",
+          peak: "-1.8 dBTP",
+          summary: "<strong>FootstepEngine &amp; RealFoley:</strong> Sequences heel strike, midfoot granular weight transfer, and toe-off scuff—ready for Round-Robin one-shot packs and sound_bank_manifest.json."
+        },
+        explosion: {
+          title: "Friedlander Blast",
+          label: "BURGERS SHOCK STEEPENING · BROWNIAN BODY · SEISMIC PRE-RUMBLE",
+          lufs: "-14.1",
+          peak: "-1.0 dBTP",
+          summary: "<strong>ExplosionEngine:</strong> Synthesizes Friedlander blast overpressure, nonlinear shock-front air crack, sub-bass Brownian rumble, debris collapse, and atmospheric rolling tails."
+        }
+      };
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.78;
+          analyser.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function createNoiseBuffer(ctx, durationSec, pink) {
+        const length = Math.max(128, Math.floor(ctx.sampleRate * durationSec));
+        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          if (pink) {
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+            b6 = white * 0.115926;
+          } else {
+            data[i] = white * 0.7;
+          }
+        }
+        return buffer;
+      }
+
+      function updateSpatialTelemetry() {
+        const dist = Math.max(0.5, Math.hypot(spatialPos.x, spatialPos.z));
+        const az = Math.atan2(spatialPos.x, Math.max(0.2, spatialPos.z));
+        const pan = Math.max(-0.92, Math.min(0.92, Math.sin(az)));
+        const itdMs = Math.abs(pan) * 0.64;
+        const airHz = Math.max(1200, Math.min(18500, 18500 * Math.exp(-0.065 * Math.max(0, dist - 1.0))));
+        document.getElementById("telItd").textContent = itdMs.toFixed(2) + " ms";
+        document.getElementById("telAir").textContent = (airHz / 1000).toFixed(1) + " kHz";
+        document.getElementById("radarCoords").textContent =
+          "x: " + (spatialPos.x >= 0 ? "+" : "") + spatialPos.x.toFixed(1) + "m · z: " + spatialPos.z.toFixed(1) + "m";
+      }
+
+      function playSoundPreset(presetKey) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        energyBurst = 1.0;
+        scheduleCanvasFrame();
+
+        // Spatial bus (air absorption + stereo pan + simple algorithmic room feedback)
+        const dist = Math.max(0.6, Math.hypot(spatialPos.x, spatialPos.z));
+        const az = Math.atan2(spatialPos.x, Math.max(0.2, spatialPos.z));
+        const panVal = Math.max(-0.9, Math.min(0.9, Math.sin(az)));
+        const airHz = Math.max(1400, Math.min(18000, 18000 * Math.exp(-0.07 * Math.max(0, dist - 1.0))));
+        const distGain = Math.max(0.25, Math.min(1.0, 1.8 / (dist + 0.5)));
+
+        const masterIn = ctx.createGain();
+        masterIn.gain.setValueAtTime(distGain * 0.72, now);
+
+        const airLp = ctx.createBiquadFilter();
+        airLp.type = "lowpass";
+        airLp.frequency.setValueAtTime(airHz, now);
+
+        const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        if (panner) panner.pan.setValueAtTime(panVal, now);
+
+        // Simple env echo tail
+        const delayNode = ctx.createDelay(1.0);
+        const fbGain = ctx.createGain();
+        const wetGain = ctx.createGain();
+        const envCfg = {
+          castle: { dt: 0.085, fb: 0.42, wet: 0.28 },
+          underground_cave: { dt: 0.12, fb: 0.52, wet: 0.36 },
+          small_room: { dt: 0.025, fb: 0.16, wet: 0.14 },
+          open_battlefield: { dt: 0.16, fb: 0.12, wet: 0.10 }
+        }[currentEnv] || { dt: 0.085, fb: 0.42, wet: 0.28 };
+        delayNode.delayTime.setValueAtTime(envCfg.dt, now);
+        fbGain.gain.setValueAtTime(envCfg.fb, now);
+        wetGain.gain.setValueAtTime(envCfg.wet, now);
+
+        masterIn.connect(airLp);
+        if (panner) {
+          airLp.connect(panner);
+          panner.connect(analyser);
+        } else {
+          airLp.connect(analyser);
+        }
+        airLp.connect(delayNode);
+        delayNode.connect(fbGain);
+        fbGain.connect(delayNode);
+        delayNode.connect(wetGain);
+        wetGain.connect(analyser);
+
+        if (presetKey === "clash") {
+          // Metallic modal cluster with twin-mode beating + transient noise
+          const modes = [1180, 2460, 3890, 5620];
+          modes.forEach(function (f, i) {
+            const osc = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc2.type = "sine";
+            osc.frequency.setValueAtTime(f * 1.12, now);
+            osc.frequency.exponentialRampToValueAtTime(f, now + 0.022);
+            osc2.frequency.setValueAtTime(f + 6.5 + i * 2, now);
+            g.gain.setValueAtTime(0.22 / (i + 1), now);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.62 / (1 + 0.35 * i));
+            osc.connect(g);
+            osc2.connect(g);
+            g.connect(masterIn);
+            osc.start(now);
+            osc2.start(now);
+            osc.stop(now + 0.72);
+            osc2.stop(now + 0.72);
+          });
+          const src = ctx.createBufferSource();
+          src.buffer = createNoiseBuffer(ctx, 0.09, false);
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(4200, now);
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.55, now);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          src.connect(bp);
+          bp.connect(ng);
+          ng.connect(masterIn);
+          src.start(now);
+        } else if (presetKey === "dragon") {
+          // Reverse inhale (0..0.32s), vacuum (0.32..0.39s), ignition + roar (0.39..1.25s)
+          const inh = ctx.createBufferSource();
+          inh.buffer = createNoiseBuffer(ctx, 0.32, true);
+          const bpInh = ctx.createBiquadFilter();
+          bpInh.type = "bandpass";
+          bpInh.frequency.setValueAtTime(420, now);
+          bpInh.frequency.exponentialRampToValueAtTime(3400, now + 0.30);
+          const gInh = ctx.createGain();
+          gInh.gain.setValueAtTime(0.01, now);
+          gInh.gain.exponentialRampToValueAtTime(0.36, now + 0.31);
+          gInh.gain.linearRampToValueAtTime(0.0001, now + 0.325);
+          inh.connect(bpInh);
+          bpInh.connect(gInh);
+          gInh.connect(masterIn);
+          inh.start(now);
+
+          const blastT = now + 0.395;
+          const sub = ctx.createOscillator();
+          const gSub = ctx.createGain();
+          sub.type = "triangle";
+          sub.frequency.setValueAtTime(96, blastT);
+          sub.frequency.exponentialRampToValueAtTime(34, blastT + 0.65);
+          gSub.gain.setValueAtTime(0.001, blastT);
+          gSub.gain.linearRampToValueAtTime(0.65, blastT + 0.02);
+          gSub.gain.exponentialRampToValueAtTime(0.001, blastT + 0.78);
+          sub.connect(gSub);
+          gSub.connect(masterIn);
+          sub.start(blastT);
+          sub.stop(blastT + 0.82);
+
+          const roar = ctx.createBufferSource();
+          roar.buffer = createNoiseBuffer(ctx, 0.95, true);
+          const lpR = ctx.createBiquadFilter();
+          lpR.type = "lowpass";
+          lpR.frequency.setValueAtTime(4800, blastT);
+          lpR.frequency.exponentialRampToValueAtTime(620, blastT + 0.88);
+          const gR = ctx.createGain();
+          gR.gain.setValueAtTime(0.65, blastT);
+          gR.gain.exponentialRampToValueAtTime(0.001, blastT + 0.92);
+          roar.connect(lpR);
+          lpR.connect(gR);
+          gR.connect(masterIn);
+          roar.start(blastT);
+        } else if (presetKey === "ui") {
+          // Crisp <5ms tactile click + warm ascending harmonic glass chime
+          const clickSrc = ctx.createBufferSource();
+          clickSrc.buffer = createNoiseBuffer(ctx, 0.018, false);
+          const hp = ctx.createBiquadFilter();
+          hp.type = "bandpass";
+          hp.frequency.setValueAtTime(2800, now);
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(0.45, now);
+          cg.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+          clickSrc.connect(hp);
+          hp.connect(cg);
+          cg.connect(masterIn);
+          clickSrc.start(now);
+
+          [880, 1318.5].forEach(function (freq, idx) {
+            const t0 = now + idx * 0.048;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, t0);
+            g.gain.setValueAtTime(0.24, t0);
+            g.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.22);
+            osc.connect(g);
+            g.connect(masterIn);
+            osc.start(t0);
+            osc.stop(t0 + 0.24);
+          });
+        } else if (presetKey === "footstep") {
+          // 3-stage granular footstep burst
+          [0, 0.042, 0.095].forEach(function (dt, idx) {
+            const t0 = now + dt;
+            const nSrc = ctx.createBufferSource();
+            nSrc.buffer = createNoiseBuffer(ctx, 0.07, true);
+            const bp = ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.setValueAtTime(idx === 0 ? 520 : (idx === 1 ? 2600 : 3800), t0);
+            bp.Q.setValueAtTime(1.8, t0);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(idx === 0 ? 0.55 : (idx === 1 ? 0.42 : 0.24), t0);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.065);
+            nSrc.connect(bp);
+            bp.connect(g);
+            g.connect(masterIn);
+            nSrc.start(t0);
+          });
+          const heel = ctx.createOscillator();
+          const hg = ctx.createGain();
+          heel.frequency.setValueAtTime(105, now);
+          heel.frequency.exponentialRampToValueAtTime(48, now + 0.06);
+          hg.gain.setValueAtTime(0.45, now);
+          hg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          heel.connect(hg);
+          hg.connect(masterIn);
+          heel.start(now);
+          heel.stop(now + 0.08);
+        } else if (presetKey === "explosion") {
+          // Friedlander shock crack + deep sub drop + rolling noise
+          const sub = ctx.createOscillator();
+          const sg = ctx.createGain();
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(115, now);
+          sub.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+          sg.gain.setValueAtTime(0.8, now);
+          sg.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+          sub.connect(sg);
+          sg.connect(masterIn);
+          sub.start(now);
+          sub.stop(now + 1.0);
+
+          const body = ctx.createBufferSource();
+          body.buffer = createNoiseBuffer(ctx, 1.2, true);
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(6500, now);
+          lp.frequency.exponentialRampToValueAtTime(220, now + 1.1);
+          const bg = ctx.createGain();
+          bg.gain.setValueAtTime(0.85, now);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+          body.connect(lp);
+          lp.connect(bg);
+          bg.connect(masterIn);
+          body.start(now);
+        }
+      }
+
+      // Preset button interactions
+      const presetBtns = document.querySelectorAll(".preset-btn");
+      function selectPreset(key, autoPlay) {
+        currentPreset = key;
+        const cfg = PRESETS[key];
+        presetBtns.forEach(function (b) {
+          const isAct = b.getAttribute("data-preset") === key;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-selected", String(isAct));
+        });
+        document.getElementById("waveLabel").textContent = cfg.label;
+        document.getElementById("telLufs").textContent = cfg.lufs;
+        document.getElementById("telPeak").textContent = cfg.peak;
+        document.getElementById("triggerBtnLabel").textContent = "Trigger " + cfg.title;
+        document.getElementById("presetSummary").innerHTML = cfg.summary;
+        if (autoPlay) playSoundPreset(key);
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectPreset(btn.getAttribute("data-preset"), true);
+        });
+      });
+
+      document.getElementById("triggerSoundBtn").addEventListener("click", function () {
+        playSoundPreset(currentPreset);
+      });
+
+      document.getElementById("heroQuickAuditionBtn").addEventListener("click", function () {
+        playSoundPreset(currentPreset);
+      });
+
+      document.getElementById("envSelect").addEventListener("change", function (e) {
+        currentEnv = e.target.value;
+        playSoundPreset(currentPreset);
+      });
+
+      // ---------- High-DPI Waveform & 3D Spatial Radar Canvases ----------
+      const waveCanvas = document.getElementById("waveCanvas");
+      const waveCtx = waveCanvas.getContext("2d");
+      const radarCanvas = document.getElementById("radarCanvas");
+      const radarCtx = radarCanvas.getContext("2d");
+      const radarStage = document.getElementById("radarStage");
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        [waveCanvas, radarCanvas].forEach(function (c) {
+          const rect = c.parentElement.getBoundingClientRect();
+          c.width = Math.max(100, Math.floor(rect.width * dpr));
+          c.height = Math.max(100, Math.floor(rect.height * dpr));
+        });
+      }
+      window.addEventListener("resize", function () {
+        resizeCanvases();
+        scheduleCanvasFrame();
+      });
+      resizeCanvases();
+
+      function updateRadarFromPointer(clientX, clientY) {
+        const rect = radarStage.getBoundingClientRect();
+        const nx = Math.max(0.06, Math.min(0.94, (clientX - rect.left) / rect.width));
+        const ny = Math.max(0.08, Math.min(0.88, (clientY - rect.top) / rect.height));
+        spatialPos.x = (nx - 0.5) * 6.0;
+        spatialPos.z = Math.max(0.6, (1.0 - ny) * 7.5 + 0.6);
+        updateSpatialTelemetry();
+      }
+
+      radarStage.addEventListener("pointerdown", function (e) {
+        isDraggingRadar = true;
+        radarStage.setPointerCapture(e.pointerId);
+        updateRadarFromPointer(e.clientX, e.clientY);
+        playSoundPreset(currentPreset);
+      });
+      radarStage.addEventListener("pointermove", function (e) {
+        if (isDraggingRadar) {
+          updateRadarFromPointer(e.clientX, e.clientY);
+          scheduleCanvasFrame();
+        }
+      });
+      radarStage.addEventListener("pointerup", function () {
+        isDraggingRadar = false;
+      });
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let canvasFrame = 0;
+      let animT = 0;
+      function drawFrame() {
+        canvasFrame = 0;
+        if (!reducedMotion.matches) animT += 0.025;
+        energyBurst *= 0.94;
+
+        // 1. Waveform + Spectrum Canvas
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        waveCtx.clearRect(0, 0, w, h);
+
+        // Subtle studio grid lines
+        waveCtx.strokeStyle = "rgba(244, 240, 232, 0.06)";
+        waveCtx.lineWidth = 1;
+        for (let i = 1; i < 4; i++) {
+          const y = (h / 4) * i;
+          waveCtx.beginPath();
+          waveCtx.moveTo(0, y);
+          waveCtx.lineTo(w, y);
+          waveCtx.stroke();
+        }
+
+        // 7-band bars in background
+        let freqData = null;
+        if (analyser) {
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(freqData);
+        }
+        const barCount = 28;
+        const barW = w / barCount;
+        for (let i = 0; i < barCount; i++) {
+          let val = 0.08 + 0.05 * Math.sin(animT * 1.6 + i * 0.45);
+          if (freqData) {
+            const idx = Math.min(freqData.length - 1, Math.floor((i / barCount) * 48));
+            val = Math.max(val, freqData[idx] / 255);
+          } else {
+            val += energyBurst * 0.45 * Math.exp(-Math.abs(i - 10) * 0.12);
+          }
+          const bh = val * h * 0.72;
+          waveCtx.fillStyle = i < 6 ? "rgba(184, 59, 36, 0.28)" : "rgba(226, 184, 116, 0.18)";
+          waveCtx.fillRect(i * barW + 2, h - bh, Math.max(2, barW - 4), bh);
+        }
+
+        // Smooth foreground acoustic wave
+        let timeData = null;
+        if (analyser) {
+          timeData = new Uint8Array(analyser.fftSize);
+          analyser.getByteTimeDomainData(timeData);
+        }
+        waveCtx.beginPath();
+        waveCtx.lineWidth = 2.2;
+        waveCtx.strokeStyle = "#F4F0E8";
+        const pts = 120;
+        for (let i = 0; i <= pts; i++) {
+          const px = (i / pts) * w;
+          let py = h * 0.5;
+          if (timeData) {
+            const idx = Math.floor((i / pts) * (timeData.length - 1));
+            const v = (timeData[idx] - 128) / 128;
+            py = h * 0.5 + v * h * 0.42;
+          }
+          // Add gentle idle carrier shimmer
+          const idle = Math.sin(animT * 2.2 + i * 0.18) * Math.sin((i / pts) * Math.PI) * (4 + energyBurst * 16);
+          py += idle * (timeData ? 0.35 : 1.0);
+          if (i === 0) waveCtx.moveTo(px, py);
+          else waveCtx.lineTo(px, py);
+        }
+        waveCtx.stroke();
+
+        // 2. 3D Spatial Radar Canvas
+        const rw = radarCanvas.width;
+        const rh = radarCanvas.height;
+        radarCtx.clearRect(0, 0, rw, rh);
+
+        const listenerX = rw * 0.5;
+        const listenerY = rh * 0.86;
+
+        // Concentric distance arcs
+        radarCtx.strokeStyle = "rgba(244, 240, 232, 0.11)";
+        radarCtx.lineWidth = 1;
+        [0.24, 0.48, 0.72].forEach(function (rFrac) {
+          radarCtx.beginPath();
+          radarCtx.arc(listenerX, listenerY, Math.min(rw, rh) * rFrac, Math.PI, 0);
+          radarCtx.stroke();
+        });
+
+        // Source coordinates mapped back to canvas
+        const sx = ((spatialPos.x / 6.0) + 0.5) * rw;
+        const sy = (1.0 - (spatialPos.z - 0.6) / 7.5) * rh;
+
+        // Dashed vector from listener to source
+        radarCtx.save();
+        radarCtx.setLineDash([4, 4]);
+        radarCtx.strokeStyle = "rgba(226, 184, 116, 0.48)";
+        radarCtx.beginPath();
+        radarCtx.moveTo(listenerX, listenerY);
+        radarCtx.lineTo(sx, sy);
+        radarCtx.stroke();
+        radarCtx.restore();
+
+        // Ripple on trigger
+        if (energyBurst > 0.04) {
+          radarCtx.strokeStyle = "rgba(184, 59, 36, " + (energyBurst * 0.85).toFixed(2) + ")";
+          radarCtx.lineWidth = 2;
+          radarCtx.beginPath();
+          radarCtx.arc(sx, sy, (1 - energyBurst) * 48 + 8, 0, Math.PI * 2);
+          radarCtx.stroke();
+        }
+
+        // Listener icon
+        radarCtx.fillStyle = "#F4F0E8";
+        radarCtx.beginPath();
+        radarCtx.arc(listenerX, listenerY, 5, 0, Math.PI * 2);
+        radarCtx.fill();
+
+        // Draggable source puck
+        radarCtx.fillStyle = "#B83B24";
+        radarCtx.beginPath();
+        radarCtx.arc(sx, sy, 8, 0, Math.PI * 2);
+        radarCtx.fill();
+        radarCtx.strokeStyle = "#FFFDF9";
+        radarCtx.lineWidth = 1.8;
+        radarCtx.stroke();
+
+        if (!reducedMotion.matches && canvasVisible) scheduleCanvasFrame();
+      }
+
+      function scheduleCanvasFrame() {
+        if (!canvasFrame) canvasFrame = requestAnimationFrame(drawFrame);
+      }
+
+      let canvasVisible = !("IntersectionObserver" in window);
+      if (!canvasVisible) {
+        const stageObserver = new IntersectionObserver(function (entries) {
+          canvasVisible = entries[0].isIntersecting;
+          if (canvasVisible) scheduleCanvasFrame();
+        });
+        stageObserver.observe(waveCanvas);
+      }
+      reducedMotion.addEventListener("change", scheduleCanvasFrame);
+      updateSpatialTelemetry();
+      scheduleCanvasFrame();
+
+      // ---------- 3-Tier Hybrid Interactive Cards ----------
+      const TIER_DETAILS = {
+        tier1a: {
+          text: "<strong>Active Stage — Tier 1A:</strong> Combine multiple real WAV takes via <code>soundforge_load_and_layer_samples</code>. Reverse a torch ignition for pre-impact suction, drop a second layer by -9 semitones for sub weight, and sweep a bell-curve low-pass filter before 3D IR convolution.",
+          badge: "48kHz · 24-bit · Zero-Alias"
+        },
+        tier1b: {
+          text: "<strong>Active Stage — Tier 1B:</strong> Connect external <code>elevenlabs</code>, <code>http_webhook</code>, or <code>local_wav</code> dry stems via <code>soundforge_ingest_ai_stem</code>. Prompts are hashed with SHA-256 for instant local cache hits, and automatically fall back if offline.",
+          badge: "SHA-256 Cached · Auto Fallback"
+        },
+        tier2: {
+          text: "<strong>Active Stage — Tier 2:</strong> Point <code>sample_vault_dir</code> at your local WAV library or let <code>OpenRealFoleyFetcher</code> cache CC0 studio recordings. SoundForge auto-matches actions and injects ±1.2 semitone pitch jitter.",
+          badge: "CC0 Foley · Anti-Repetition"
+        },
+        tier3: {
+          text: "<strong>Active Stage — Tier 3:</strong> Zero external files required. Pure NumPy/SciPy physical acoustics synthesizes 13 weapon actions, 10 ground surfaces, 6-layer impacts, Friedlander explosions, and FM energy FX offline.",
+          badge: "100% Offline · Pure Python"
+        }
+      };
+
+      document.querySelectorAll(".tier-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          const key = card.getAttribute("data-tier");
+          document.querySelectorAll(".tier-card").forEach(function (c) {
+            c.classList.toggle("active", c === card);
+          });
+          document.getElementById("tierDetailText").innerHTML = TIER_DETAILS[key].text;
+          document.getElementById("tierDetailBadge").textContent = TIER_DETAILS[key].badge;
+        });
+      });
+
+      // ---------- Complete 21-Tool Catalog Explorer ----------
+      const TOOLS = [
+        { name: "soundforge_auto_game_sfx", cat: "game", req: "requests, output_dir", desc: "Natural-language router for UI kits, doors, and Round-Robin footsteps with <5ms trim and sound_bank_manifest.json.", payload: { requests: ["整套游戏UI按钮与面板音效", "木门打开", "碎石路单步变体"], output_dir: "./out/game_pack", ui_style: "minimal_glass_wood" } },
+        { name: "soundforge_render_ui_sound_kit", cat: "game", req: "output_dir", desc: "Cohesive 7-piece UI kit (hover, click, confirm, cancel, panel_open, panel_close, error) in 3 tactile material styles.", payload: { output_dir: "./out/ui_kit", style: "minimal_glass_wood" } },
+        { name: "soundforge_render_door_sfx", cat: "game", req: "output_wav", desc: "Real-recording wood or heavy door open, close, and creak with metal latch transient and room reflections.", payload: { action: "open", material: "wood", output_wav: "./out/door_open.wav" } },
+        { name: "soundforge_fetch_open_real_foley", cat: "game", req: "slot_or_query", desc: "Downloads and caches CC0 / Wikimedia real microphone recordings as 48kHz stereo WAV.", payload: { slot_or_query: "snow", limit: 4 } },
+        { name: "soundforge_render_real_footsteps", cat: "game", req: "surface, output_wav", desc: "100% real-recording footstep renderer for snow, gravel, wood_floor, and puddle with studio mastering.", payload: { surface: "gravel", output_wav: "./out/gravel_steps.wav", n_steps: 6 } },
+        { name: "soundforge_generate_weapon_sound", cat: "synth", req: "action_type, sync_timestamp", desc: "Physical acoustics for 13 weapon actions & 11 weapon types with beam dispersion, beating, and 3D spatialization.", payload: { action_type: "weapon_clash", weapon_type: "longsword", primary_material: "steel", secondary_material: "iron", velocity: 16.0, sync_timestamp: 0.5 } },
+        { name: "soundforge_generate_foley", cat: "synth", req: "foley_type, sync_timestamp", desc: "3-stage biomechanical footsteps (10 grounds), cloth/leather friction, armor clinks, and punches/kicks/body falls.", payload: { foley_type: "land", ground_material: "water", actor_mass_kg: 80, velocity: 8.5, sync_timestamp: 0.8 } },
+        { name: "soundforge_generate_impact_and_explosion", cat: "synth", req: "mode, sync_timestamp", desc: "6-layer cinematic impacts (with reverse suction) and 6-stage Friedlander shockwave explosions.", payload: { mode: "explosion", scale: "large", explosion_type: "chemical", sync_timestamp: 1.5 } },
+        { name: "soundforge_generate_energy_fx", cat: "synth", req: "fx_type, sync_timestamp", desc: "FM plasma & harmonic shimmer for energy_charge, energy_release, energy_beam, and spatial_slash.", payload: { fx_type: "spatial_slash", duration: 0.9, intensity: 0.9, sync_timestamp: 1.0 } },
+        { name: "soundforge_render_cinematic_recipe", cat: "hybrid", req: "recipe_name, output_master_wav", desc: "One-shot 5-dimension boss recipes (dragon_breath / fire_breath) with hard vacuum drop and falling pebbles.", payload: { recipe_name: "dragon_breath", output_master_wav: "./out/dragon_breath.wav", hard_vacuum_ms: 75, loudness_standard: "YouTube" } },
+        { name: "soundforge_bootstrap_vault_layout", cat: "hybrid", req: "base_dir", desc: "Creates standard real_sample_vault/ and real_ir_vault/ directories with slot recommendations.", payload: { base_dir: "./my_audio_vault" } },
+        { name: "soundforge_inspect_sample_vault", cat: "hybrid", req: "vault_dir", desc: "Scans local WAV vault directory and reports durations, spectral centroids, and paths.", payload: { vault_dir: "./my_audio_vault/real_sample_vault" } },
+        { name: "soundforge_load_and_layer_samples", cat: "hybrid", req: "event_type, sync_timestamp, layers", desc: "Multi-layer real WAV DSP: offset, pitch shift, time stretch, reverse, dynamic sweep, saturation, and IR.", payload: { event_type: "boss_roar", sync_timestamp: 0.5, layers: [{ wav_path: "./vault/growl.wav", pitch_semitones: -7, pitch_mode: "resample", gain_db: 1.5 }] } },
+        { name: "soundforge_ingest_ai_stem", cat: "hybrid", req: "event_type, provider, sync_timestamp", desc: "Ingests dry stems from local_wav, elevenlabs, or http_webhook with SHA-256 prompt caching.", payload: { event_type: "magic_cast", provider: "local_wav", local_wav_path: "./stems/cast.wav", sync_timestamp: 0.6 } },
+        { name: "soundforge_score_complete_scene", cat: "mix", req: "actions", desc: "End-to-end 11-track scene scoring, 8-phase micro-expansion, 3D HRTF, LUFS mastering, SoundQA, and export.", payload: { actions: [{ action_type: "draw_weapon", contact_timestamp: 0.25 }, { action_type: "weapon_clash", contact_timestamp: 1.2, velocity: 18 }], preset: "Hollywood Action", loudness_standard: "Film", output_master_wav: "./out/scene_master.wav" } },
+        { name: "soundforge_mix_and_export", cat: "mix", req: "output_master_wav", desc: "Synchronizes, mixes with spectral ducking, runs SoundQA, and exports an active in-process session.", payload: { output_master_wav: "./out/session_master.wav", loudness_standard: "Game", export_stems: true } },
+        { name: "soundforge_validate_and_repair_timeline", cat: "mix", req: "(none)", desc: "Runs 14-point SoundQA checks (clipping, silence, pops, sync error, LUFS, dull HF) and auto-repairs.", payload: { auto_repair: true } },
+        { name: "soundforge_match_reference_audio", cat: "mix", req: "wav_path", desc: "Copyright-safe 1D Wasserstein spectral analysis & parameter inversion from a reference WAV.", payload: { wav_path: "./reference/sword_ring.wav" } },
+        { name: "soundforge_build_sound_prompt", cat: "mix", req: "visual_description", desc: "Converts visual action descriptions into structured sound design tables & Text-to-Audio prompts.", payload: { visual_description: "Heavy steel greatsword slashing left to right inside a stone castle", action_type: "heavy_chop", velocity: 16 } },
+        { name: "soundforge_list_options", cat: "mix", req: "(none)", desc: "Returns every valid action, weapon, material, ground, environment, preset, and numeric range.", payload: {} },
+        { name: "soundforge_reset_session", cat: "mix", req: "(none)", desc: "Clears accumulated events, stems, and master buffer inside an active Python host session.", payload: {} }
+      ];
+
+      let activeCat = "all";
+      let selectedToolName = "soundforge_score_complete_scene";
+      const toolsListEl = document.getElementById("toolsList");
+
+      function renderTools() {
+        const filtered = activeCat === "all" ? TOOLS : TOOLS.filter(function (t) { return t.cat === activeCat; });
+        if (!filtered.some(function (t) { return t.name === selectedToolName; }) && filtered.length) {
+          selectedToolName = filtered[0].name;
+        }
+        toolsListEl.innerHTML = "";
+        filtered.forEach(function (t) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tool-item" + (t.name === selectedToolName ? " active" : "");
+          btn.innerHTML =
+            '<span class="tool-item-cat">' + t.cat.toUpperCase() + '</span>' +
+            '<span class="tool-item-name">' + t.name + '</span>' +
+            '<p class="tool-item-desc">' + t.desc + '</p>';
+          btn.addEventListener("click", function () {
+            selectedToolName = t.name;
+            renderTools();
+          });
+          toolsListEl.appendChild(btn);
+        });
+
+        const cur = TOOLS.find(function (t) { return t.name === selectedToolName; }) || TOOLS[0];
+        document.getElementById("inspToolName").textContent = cur.name;
+        document.getElementById("inspToolDesc").textContent = cur.desc;
+        document.getElementById("inspToolReq").textContent = cur.req;
+        const cliCmd = "soundforge call " + cur.name + " --input '" + JSON.stringify(cur.payload) + "'";
+        const prettyBlock = "# CLI Invocation\n" + cliCmd + "\n\n# JSON Input (--input-file req.json)\n" + JSON.stringify(cur.payload, null, 2);
+        document.getElementById("inspToolCode").textContent = prettyBlock;
+      }
+
+      document.querySelectorAll(".filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          activeCat = pill.getAttribute("data-cat");
+          document.querySelectorAll(".filter-pill").forEach(function (p) {
+            p.classList.toggle("active", p === pill);
+          });
+          renderTools();
+        });
+      });
+
+      document.getElementById("copyToolCmdBtn").addEventListener("click", function () {
+        const cur = TOOLS.find(function (t) { return t.name === selectedToolName; }) || TOOLS[0];
+        copyText("soundforge call " + cur.name + " --input '" + JSON.stringify(cur.payload) + "'", "Copied CLI command");
+      });
+
+      renderTools();
+
+      // ---------- 4 Specialized Agent Skills Workbench ----------
+      const SKILLS = {
+        game: {
+          path: "skills/soundforge-game-sfx-builder/SKILL.md",
+          code: `---
+name: soundforge-game-sfx-builder
+description: Generate game-ready UI 7-piece kits, door mechanics, and Round-Robin footstep one-shot packs with <5ms zero-crossing trim and sound_bank_manifest.json using SoundForge.
+---
+
+# SoundForge Game SFX Builder
+
+1. Write a JSON request file and invoke:
+   soundforge call soundforge_auto_game_sfx --input-file game_pack.json
+   - UI-only kit: soundforge_render_ui_sound_kit (style: minimal_glass_wood | scifi_tactile | fantasy_parchment)
+   - Doors only: soundforge_render_door_sfx (action: open|close|creak, material: wood|heavy)
+   - Round-Robin footsteps: include "oneshot" or "单步变体" in requests.
+2. Verify game-ready guardrails in JSON output:
+   - lead_silence_ms <= 5.0
+   - clipping_samples == 0
+   - sound_bank_manifest.json generated with round_robin & pitch_range.
+3. If offline without cached CC0 samples, fall back to soundforge_generate_foley.`
+        },
+        scene: {
+          path: "skills/soundforge-cinematic-scene-scorer/SKILL.md",
+          code: `---
+name: soundforge-cinematic-scene-scorer
+description: Score complete action, martial arts, fantasy, or sci-fi video scenes with frame-accurate multi-track SFX, 3D binaural spatialization, loudness mastering, and SoundQA auto-repair.
+---
+
+# SoundForge Cinematic Scene Scorer
+
+1. Run 'soundforge call soundforge_list_options --compact' to verify valid enums.
+2. Map each visual beat to actions[] with exact contact_timestamp (s), velocity (m/s), materials, and camera-relative spatial_position {x, y, z}.
+3. Set decompose_action_phases: true for automatic cloth -> whoosh -> clash -> impact layering.
+4. Pick loudness_standard: YouTube (-14 LUFS), Game (-18 LUFS), or Film (-24 LUFS).
+5. Run: soundforge call soundforge_score_complete_scene --input-file scene.json
+6. Confirm qa_and_repair.post_repair_qa.qa_passed == true.`
+        },
+        vault: {
+          path: "skills/soundforge-hybrid-vault-director/SKILL.md",
+          code: `---
+name: soundforge-hybrid-vault-director
+description: Set up real WAV foley and IR vaults, layer real recordings with pitch/stretch/reverse/sweep DSP, ingest external AI stems, and render 5-dimension cinematic boss recipes.
+---
+
+# SoundForge Hybrid Vault Director
+
+1. Bootstrap local vault folders:
+   soundforge call soundforge_bootstrap_vault_layout --input '{"base_dir": "./my_vault"}'
+2. Scan user WAV assets via soundforge_inspect_sample_vault before layering.
+3. Call soundforge_load_and_layer_samples with:
+   - reverse: true for pre-impact suction
+   - pitch_semitones: -7 to -9 + pitch_mode: "resample" for sub weight
+   - sweep_curve: "bell" for fly-by sweeps.
+4. For instant boss skills, run soundforge_render_cinematic_recipe (dragon_breath | fire_breath) with hard_vacuum_ms: 75 and enable_env_interactions: true.`
+        },
+        qa: {
+          path: "skills/soundforge-audio-qa-engineer/SKILL.md",
+          code: `---
+name: soundforge-audio-qa-engineer
+description: Analyze reference WAV acoustic signatures (zero waveform cloning), audit multi-track timelines against 14 SoundQA checks, and auto-repair clipping or boundary pops.
+---
+
+# SoundForge Audio QA & Reference Engineer
+
+1. Invert synthesis parameters from a reference WAV (zero waveform cloning):
+   soundforge call soundforge_match_reference_audio --input '{"wav_path": "./ref.wav"}'
+2. Convert visual scene descriptions into structured SFX specs via soundforge_build_sound_prompt.
+3. In active Python sessions, call soundforge_validate_and_repair_timeline ({"auto_repair": true}) before exporting Master WAVs.`
+        }
+      };
+
+      let activeSkill = "game";
+      function renderSkill(key) {
+        activeSkill = key;
+        document.querySelectorAll(".skill-tab").forEach(function (tab) {
+          tab.classList.toggle("active", tab.getAttribute("data-skill") === key);
+        });
+        document.getElementById("skillFilePath").textContent = SKILLS[key].path;
+        document.getElementById("skillCodePanel").textContent = SKILLS[key].code;
+      }
+
+      document.querySelectorAll(".skill-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          renderSkill(tab.getAttribute("data-skill"));
+        });
+      });
+
+      document.getElementById("copySkillBtn").addEventListener("click", function () {
+        copyText(SKILLS[activeSkill].code, "Copied " + SKILLS[activeSkill].path);
+      });
+      renderSkill("game");
+
+      // ---------- FAQ Accordion ----------
+      document.querySelectorAll(".faq-item").forEach(function (item) {
+        const btn = item.querySelector(".faq-btn");
+        const ans = item.querySelector(".faq-answer");
+        btn.addEventListener("click", function () {
+          const isOpen = item.getAttribute("data-open") === "true";
+          item.setAttribute("data-open", String(!isOpen));
+          btn.setAttribute("aria-expanded", String(!isOpen));
+          ans.style.maxHeight = !isOpen ? (ans.scrollHeight + 16) + "px" : "0px";
+        });
+      });
+
+      // ---------- Scroll Reveal Observer ----------
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          el.classList.add("visible");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# SoundForge SFX Engine v4.5
+
+> Local-first Python game & cinematic sound effects engine combining mathematical physical acoustics, real CC0 microphone foley, 3D binaural HRTF spatialization, real IR convolution, 11-track mastering (ITU-R BS.1770-4 LUFS & 4x True Peak), and 14-point SoundQA auto-repair behind 21 JSON-schema tools for AI coding agents.
+
+## Core Links
+- [Live Interactive Acoustic Console & Docs](https://waterdolphinkiller.github.io/soundforge-sfx-engine/): Interactive Web Audio synthesizer, 3D spatial radar, 21-tool catalog, and 4 Agent Skills workbench.
+- [GitHub Repository](https://github.com/waterdolphinkiller/soundforge-sfx-engine): Complete MIT-licensed Python source code, CLI, unit tests, and CI workflows.
+- [English README](https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/README.md): Full installation, architecture, 21-tool reference, and Agent Skills guide.
+- [Chinese README](https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/README_CN.md): 中文完整功能说明与快速上手指南。
+
+## Key Technical Specifications
+- **Output Standard**: 48kHz / 24-bit stereo WAV, <5ms zero-crossing game lead trim, ITU-R BS.1770-4 integrated LUFS & 4x oversampled True Peak limiting.
+- **3-Tier Hybrid Architecture**:
+  1. Procedural Physical Acoustics (modal dispersion, Friedlander shockwaves, turbulent foley, Karplus-Strong strings, nonlinear distortion).
+  2. Local Real Sample Vault & Open Real Foley (CC0 microphone recordings with pitch-preserving layering and 5-variation footstep banks).
+  3. AI Stem & Prompt Bridge (structured prompt synthesis, reference audio matching, and external AI stem ingestion into the 11-track mixer).
+- **21 Callable Tools (`OPUS_TOOLS_SCHEMA`)**: Covers weapons (11 types, 13 actions), foley (12 types), impacts/explosions (16 materials), energy FX (4 types), 32 scene action types, 10 ground materials, 10 acoustic environments, 12 mastering presets, and 5 loudness standards (YouTube, Streaming, Film, Game, Broadcast).
+
+## Bundled Agent Skills
+- [soundforge-game-sfx-builder](https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/skills/soundforge-game-sfx-builder/SKILL.md): Batch game-ready SFX, footsteps, doors, and UI kits with <5ms zero-crossing trim.
+- [soundforge-cinematic-scene-scorer](https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/skills/soundforge-cinematic-scene-scorer/SKILL.md): Multi-event timeline scoring, 3D binaural staging, and broadcast/film LUFS mastering.
+- [soundforge-hybrid-vault-director](https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/skills/soundforge-hybrid-vault-director/SKILL.md): Sample Vault bootstrapping, CC0 real foley fetching, and hybrid layering with AI stems.
+- [soundforge-audio-qa-engineer](https://github.com/waterdolphinkiller/soundforge-sfx-engine/blob/main/skills/soundforge-audio-qa-engineer/SKILL.md): Timeline validation, reference matching, and 14-point SoundQA auto-repair.

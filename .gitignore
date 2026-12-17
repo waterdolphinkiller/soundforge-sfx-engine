@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Generated Audio & Workspaces
+soundforge_workspace/
+soundforge_output/
+soundforge_test_out/
+real_sample_vault/
+real_ir_vault/
+ai_stem_cache/
+organic_slot_cache/
+*.wav
+*.mp3
+*.ogg
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

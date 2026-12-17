@@ -1,0 +1,10 @@
+{
+  "recipe_name": "dragon_breath",
+  "output_master_wav": "./soundforge_output/dragon_breath_master.wav",
+  "environment_type": "underground_cave",
+  "hard_vacuum_ms": 75.0,
+  "stereo_width": 1.5,
+  "loudness_standard": "YouTube",
+  "enable_env_interactions": true,
+  "export_stems": true
+}
